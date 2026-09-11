@@ -4,29 +4,35 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Objects;
 
+@Component
 public final class DashboardStage {
 
-    private final Stage primaryStage;
+    private final FXMLLoader fxmlLoader;
     private final URL fxmlDashboard = DashboardStage.class.getResource ("/fxml/dashboard.fxml");
 
-    public DashboardStage(final Stage primaryStage) {
-        this.primaryStage = primaryStage;
+    private Stage dashboardStage;
+
+    public DashboardStage(final FXMLLoader fxmlLoader) {
+        this.fxmlLoader = fxmlLoader;
     }
 
-    public void show() throws IOException {
-        final Parent root = FXMLLoader.load(fxmlDashboard);
-        final Scene scene = new Scene(root);
+    public void show(final Stage stage) throws IOException {
+        fxmlLoader.setLocation(fxmlDashboard);
+        final Parent root = fxmlLoader.load();
 
-        primaryStage.setTitle("Media Dashboard");
-        primaryStage.setScene(scene);
-        primaryStage.show();
+        this.dashboardStage = Objects.requireNonNull(stage);
+        dashboardStage.setScene(new Scene(root));
+        dashboardStage.setTitle("Media Dashboard");
+        dashboardStage.show();
     }
 
     public void close() {
-        primaryStage.close();
+        dashboardStage.close();
     }
 }

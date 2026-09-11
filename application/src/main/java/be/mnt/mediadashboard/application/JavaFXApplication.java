@@ -31,7 +31,7 @@ public class JavaFXApplication extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        this.dashboardStage = new DashboardStage(primaryStage);
-        this.dashboardStage.show();
+        this.dashboardStage = applicationContext.getBean(DashboardStage.class);
+        this.dashboardStage.show(primaryStage);
     }
 }
