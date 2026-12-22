@@ -12,9 +12,8 @@ import java.util.Objects;
 
 @Component
 public final class DashboardStage {
-
     private final FXMLLoader fxmlLoader;
-    private final URL fxmlDashboard = DashboardStage.class.getResource ("/fxml/dashboard.fxml");
+    private final URL fxmlDashboard = DashboardStage.class.getResource("/fxml/dashboard.fxml");
 
     private Stage dashboardStage;
 
