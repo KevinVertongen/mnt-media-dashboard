@@ -14,7 +14,7 @@ An overview of recently played media.
 You *must* specify a Spring Profile as an environment variable when running this application.
 
 ```bash
-spring.profiles.active=dev
+SPRING_PROFILES_ACTIVE=dev ./gradlew :application:run
 ```
 
 | Profile | Description |
