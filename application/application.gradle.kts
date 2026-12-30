@@ -35,6 +35,7 @@ val projectPropertiesProvider = providers.provider {
 }
 
 tasks.named<ProcessResources>("processResources") {
+    inputs.properties(projectPropertiesProvider.get()) // rerun when the version changes
     filesMatching("application.yaml") {
         expand(projectPropertiesProvider.get())
     }
