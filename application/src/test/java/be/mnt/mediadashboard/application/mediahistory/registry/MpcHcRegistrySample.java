@@ -9,21 +9,21 @@ import java.util.Map;
  * There is one subkey per media item, named after the first 12 characters of the Base64 SHA-1 of the lower case file
  * name, or "DVD" and the disc id. LastOpened is in UTC, FilePosition in milliseconds. Only Filename is required.
  */
-final class MpcHcRegistrySample {
+public final class MpcHcRegistrySample {
 
-    static final String MEDIA_HISTORY = "HKEY_CURRENT_USER\\SOFTWARE\\MPC-HC\\MPC-HC\\MediaHistory";
+    public static final String MEDIA_HISTORY = "HKEY_CURRENT_USER\\SOFTWARE\\MPC-HC\\MPC-HC\\MediaHistory";
 
-    static final String MOVIE = "FeeTYHHLev74";
-    static final String EPISODE = "p/gHiVP5nh3q";
-    static final String STREAM = "xztkMdTV/eyA";
-    static final String DVD = "DVD1234567890123456789";
-    static final String OTHER_DVD = "DVD987654321098765432";
-    static final String WITHOUT_FILENAME = "AAAAAAAAAAAA";
+    public static final String MOVIE = "FeeTYHHLev74";
+    public static final String EPISODE = "p/gHiVP5nh3q";
+    public static final String STREAM = "xztkMdTV/eyA";
+    public static final String DVD = "DVD1234567890123456789";
+    public static final String OTHER_DVD = "DVD987654321098765432";
+    public static final String WITHOUT_FILENAME = "AAAAAAAAAAAA";
 
     private MpcHcRegistrySample() {
     }
 
-    static FakeWindowsRegistry registry() {
+    public static FakeWindowsRegistry registry() {
         return new FakeWindowsRegistry()
                 .withKey(MEDIA_HISTORY, Map.of("LastAdded", 1798574462))
                 .withKey(MEDIA_HISTORY + "\\" + MOVIE, Map.of(

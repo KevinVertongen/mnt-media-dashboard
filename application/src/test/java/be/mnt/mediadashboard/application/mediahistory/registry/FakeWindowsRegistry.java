@@ -8,14 +8,14 @@ import java.util.TreeMap;
 /**
  * In-memory registry, so that tests run on any operating system.
  */
-final class FakeWindowsRegistry implements WindowsRegistry {
+public final class FakeWindowsRegistry implements WindowsRegistry {
 
     private final Key root = new Key();
 
     /**
      * Creates the key, including missing parent keys, and adds the values to it.
      */
-    FakeWindowsRegistry withKey(final String keyPath, final Map<String, Object> values) {
+    public FakeWindowsRegistry withKey(final String keyPath, final Map<String, Object> values) {
         Key key = root;
         for (final String name : keyPath.split("\\\\")) {
             key = key.subKeys.computeIfAbsent(name, _ -> new Key());
